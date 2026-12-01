@@ -304,16 +304,16 @@ const hero = document.getElementById('hero'), content = document.getElementById(
 
   // ----- isim -----
   const ONLY_NAME = '';   // bos = her isim kabul. Sadece Tugba girsin istersen: 'tugba' (buyuk/kucuk harf, ğ/ü fark etmez, "Tuğba Yilmaz" da gecer)
-  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
   const nform = document.getElementById('nform'), go = document.getElementById('go'), stat = document.getElementById('status');
   nm.addEventListener('input', () => { go.disabled = nm.value.trim().length === 0; });
   nform.addEventListener('submit', async e => {
     e.preventDefault();
     const name = nm.value.trim(); if (!name) return;
     if (ONLY_NAME && !norm(name).includes(norm(ONLY_NAME))) { stat.textContent = "that isn't what I was looking for."; return; }
-    const token = Math.random().toString(36).slice(2, 8);
-    const fd = new FormData(nform); fd.set('name', name); fd.append('token', token); fd.append('step', '1');   // once veriyi al, sonra kutuyu kilitle
     go.disabled = true; nm.disabled = true; stat.textContent = '';
+    const token = Math.random().toString(36).slice(2, 8);
+    const fd = new FormData(nform); fd.append('token', token); fd.append('step', '1');
     try {
       const r = await fetch('https://formspree.io/f/xqpqzajg', { method:'POST', body:fd, headers:{ 'Accept':'application/json' } });
       if (!r.ok) throw new Error();

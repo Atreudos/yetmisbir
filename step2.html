@@ -155,7 +155,7 @@ begin();
 
 $('#n1').onclick=async()=>{
   ans.date=`${D[$('#wd').dataset.i]}.${+$('#wm').dataset.i+1}.${Y[$('#wy').dataset.i]}`;
-  show('s2');await wait(1200);await type($('#q2'),'Which of the words on that page haven\u2019t you seen yet?');$('#f2').classList.add('on')};
+  show('s2');await wait(1200);await type($('#q2'),'Which of the words on that page haven’t you seen yet?');$('#f2').classList.add('on')};
 
 async function pickWord(b,w){if(ans.word)return;ans.word=w;thump(.12);$('#words').classList.add('pick');b.classList.add('s');await wait(2200);
   show('s3');await wait(1200);await type($('#q3'),'Which letter feels closer to you?');$('#f3').classList.add('on')}
